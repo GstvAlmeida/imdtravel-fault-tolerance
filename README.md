@@ -1,4 +1,3 @@
-$readme = @'
 # IMDTravel — Tolerância a Falhas (DIMAp/UFRN) · Parte 1 (`BASELINE`)
 
 Sistema distribuído de venda de passagens aéreas desenvolvido para a disciplina de **Tolerância a Falhas** (DIMAp/UFRN). Esta versão corresponde à **Parte 1 (Etapa 1 — `BASELINE`)**: o sistema completo, instrumentado com logs estruturados e correlação de requisições, operando sem nenhum mecanismo de tolerância a falhas (sem timeouts customizados, retries, cache, fallback ou filas assíncronas).
