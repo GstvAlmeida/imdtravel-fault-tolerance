@@ -1,0 +1,20 @@
+=== 1. HEALTHCHECKS ===
+IMDTravel: {"uptimeS":91,"status":"UP"}
+AirlinesHub: {"status":"UP","uptimeS":98}
+Exchange: {"uptimeS":98,"status":"UP"}
+Fidelity: {"status":"UP","uptimeS":98}
+
+=== 2. COMPRA NORMAL (POST /buyTicket) ===
+Correlation-Id enviado: 24327c1d-e646-47b5-b43f-7cdb61a4aa2d
+{"transactionId":"a1404922-bbf3-4e24-9e01-04a473541c4b","flight":"IMD100","day":"2026-12-01","user":"gustavo","valueUSD":150.0,"valueBRL":817.46,"rate":5.4497,"rateAsOf":"2026-11-23T23:03:31.029983710Z","bonus":150}
+
+=== 3. CONFERENCIA DE CONSISTENCIA (SALES, ESTOQUE E PONTOS) ===
+GET /sales: {"value":[{"correlationId":"24327c1d-e646-47b5-b43f-7cdb61a4aa2d","transactionId":"a1404922-bbf3-4e24-9e01-04a473541c4b","flight":"IMD100","day":"2026-12-01","user":"gustavo","valueUSD":150.0,"valueBRL":817.46,"rate":5.4497,"rateAsOf":"2026-11-23T23:03:31.029983710Z","bonus":150,"timestamp":"2026-11-23T23:03:36.741622821Z"}],"Count":1}
+AirlinesHub /flight: {"flight":"IMD100","seatsAvailable":19,"day":"2026-12-01","priceUSD":150.0}
+Fidelity /points: {"totalPoints":150,"entries":[{"bonus":150,"ts":"2026-11-23T23:03:36.738068046Z"}],"user":"gustavo"}
+
+=== 4. TESTE DE VOO INEXISTENTE (ESPERADO: 500) ===
+Status retornado: 500
+
+=== 5. TESTE DE ESTOQUE ESGOTADO (ESPERADO: 409) ===
+Status na 21a compra do mesmo voo/dia: 409
