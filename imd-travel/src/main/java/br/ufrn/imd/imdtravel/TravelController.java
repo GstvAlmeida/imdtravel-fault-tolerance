@@ -3,7 +3,9 @@ package br.ufrn.imd.imdtravel;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.io.IOException;
 import java.lang.management.ManagementFactory;
@@ -22,8 +24,11 @@ public class TravelController {
 
     @PostMapping("/buyTicket")
     public ResponseEntity<?> buyTicket(@RequestBody BuyTicketRequest req, HttpServletRequest request) throws IOException {
-        if (req.flight() == null || req.day() == null || req.user() == null) {
-            return ResponseEntity.badRequest().body(Map.of("error", "missing-required-fields"));
+        if (req == null
+                || req.flight() == null || req.flight().isBlank()
+                || req.day() == null || req.day().isBlank()
+                || req.user() == null || req.user().isBlank()) {
+            return ResponseEntity.badRequest().body(Map.of("error", "invalid-request"));
         }
         String cid = String.valueOf(request.getAttribute("cid"));
         var receipt = travelService.buyTicket(req.flight(), req.day(), req.user(), cid);
@@ -40,8 +45,25 @@ public class TravelController {
         long uptimeS = ManagementFactory.getRuntimeMXBean().getUptime() / 1000;
         if (!travelService.isHealthy()) {
             return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
-                    .body(Map.of("status", "DOWN", "uptimeS", uptimeS));
+                    .body(Map.of("status", "down", "uptimeS", uptimeS));
         }
-        return ResponseEntity.ok(Map.of("status", "UP", "uptimeS", uptimeS));
+        return ResponseEntity.ok(Map.of("status", "ok", "uptimeS", uptimeS));
+    }
+
+    // Expõe estado interno dos Circuit Breakers, caches e fila de bônus pendentes
+    @GetMapping("/status")
+    public ResponseEntity<?> status() {
+        return ResponseEntity.ok(travelService.getStatus());
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<?> handleMalformedJson(HttpMessageNotReadableException ex) {
+        return ResponseEntity.badRequest().body(Map.of("error", "invalid-request"));
+    }
+
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<?> handleStatusException(ResponseStatusException ex) {
+        String reason = ex.getReason() != null ? ex.getReason() : "error";
+        return ResponseEntity.status(ex.getStatusCode()).body(Map.of("error", reason));
     }
 }
