@@ -7,21 +7,25 @@ x-healthcheck: &healthcheck
 
 services:
   airlineshub:
-    build: ./airlines-hub
+    image: gibeonufrn/imdtravel-airlineshub:${IMAGE_TAG:-parte2}
     environment:
       PORT: 8080
       CATALOG_FLIGHTS: ${CATALOG_FLIGHTS:-IMD100,IMD200,IMD300}
       CATALOG_BASE_PRICES: ${CATALOG_BASE_PRICES:-350.50,420.50,510.50}
       CATALOG_PRICE_STEP_PER_DAY: ${CATALOG_PRICE_STEP_PER_DAY:-12.25}
       CATALOG_START_DATE: ${CATALOG_START_DATE:-2026-12-01}
-      CATALOG_DAYS: ${CATALOG_DAYS:-2026-12-01,2026-12-02,2026-12-03,2026-12-04,2026-12-05,2026-12-06,2026-12-07}
+      CATALOG_DAYS: ${CATALOG_DAYS:-7}
       CATALOG_SEATS: ${CATALOG_SEATS:-20}
       SELL_MIN_MS: ${SELL_MIN_MS:-300}
       SELL_MAX_MS: ${SELL_MAX_MS:-900}
+      FAULT_FLIGHT_P: ${FAULT_FLIGHT_P:-0}
+      FAULT_FLIGHT_TTL_SEC: ${FAULT_FLIGHT_TTL_SEC:-0}
+      FAULT_SELL_P: ${FAULT_SELL_P:-0}
+      FAULT_SELL_TTL_SEC: ${FAULT_SELL_TTL_SEC:-0}
     healthcheck: *healthcheck
 
   exchange:
-    build: ./exchange
+    image: gibeonufrn/imdtravel-exchange:${IMAGE_TAG:-parte2}
     environment:
       PORT: 8080
       EXCHANGE_INITIAL_RATE: ${EXCHANGE_INITIAL_RATE:-5.50}
@@ -29,12 +33,16 @@ services:
       EXCHANGE_MAX_STEP_PCT: ${EXCHANGE_MAX_STEP_PCT:-0.3}
       EXCHANGE_MIN: ${EXCHANGE_MIN:-5.00}
       EXCHANGE_MAX: ${EXCHANGE_MAX:-6.00}
+      FAULT_CONVERT_P: ${FAULT_CONVERT_P:-0}
+      FAULT_CONVERT_TTL_SEC: ${FAULT_CONVERT_TTL_SEC:-0}
     healthcheck: *healthcheck
 
   fidelity:
-    build: ./fidelity
+    image: gibeonufrn/imdtravel-fidelity:${IMAGE_TAG:-parte2}
     environment:
       PORT: 8080
+      FAULT_BONUS_P: ${FAULT_BONUS_P:-0}
+      FAULT_BONUS_TTL_SEC: ${FAULT_BONUS_TTL_SEC:-0}
     healthcheck: *healthcheck
 
   imdtravel:
@@ -45,6 +53,21 @@ services:
       AIRLINESHUB_URL: http://airlineshub:8080
       EXCHANGE_URL: http://exchange:8080
       FIDELITY_URL: http://fidelity:8080
+      TOTAL_REQUEST_BUDGET_MS: ${TOTAL_REQUEST_BUDGET_MS:-8000}
+      CONNECT_TIMEOUT_MS: ${CONNECT_TIMEOUT_MS:-300}
+      FLIGHT_TIMEOUT_MS: ${FLIGHT_TIMEOUT_MS:-800}
+      FLIGHT_CACHE_MAX_AGE_SEC: ${FLIGHT_CACHE_MAX_AGE_SEC:-300}
+      EXCHANGE_TIMEOUT_MS: ${EXCHANGE_TIMEOUT_MS:-600}
+      EXCHANGE_CACHE_MAX_AGE_SEC: ${EXCHANGE_CACHE_MAX_AGE_SEC:-120}
+      EXCHANGE_MIN: ${EXCHANGE_MIN:-5.00}
+      EXCHANGE_MAX: ${EXCHANGE_MAX:-6.00}
+      SELL_TIMEOUT_MS: ${SELL_TIMEOUT_MS:-3500}
+      FIDELITY_TIMEOUT_MS: ${FIDELITY_TIMEOUT_MS:-500}
+      CB_SLIDING_WINDOW_SIZE: ${CB_SLIDING_WINDOW_SIZE:-5}
+      CB_MIN_CALLS: ${CB_MIN_CALLS:-3}
+      CB_FAILURE_THRESHOLD: ${CB_FAILURE_THRESHOLD:-50}
+      CB_WAIT_OPEN_MS: ${CB_WAIT_OPEN_MS:-2000}
+      CB_HALF_OPEN_CALLS: ${CB_HALF_OPEN_CALLS:-2}
     ports:
       - "${IMDTRAVEL_HOST_PORT:-8080}:8080"
     volumes:
