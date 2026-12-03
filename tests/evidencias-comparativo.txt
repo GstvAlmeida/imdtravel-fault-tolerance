@@ -1,0 +1,21 @@
+﻿=== COMPARATIVO DE CENÁRIOS — IMDTRAVEL (SEM FT vs COM FT) ===
+
+1. CENÁRIO NORMAL (sem falha)
+- Sem FT: 5/5 HTTP 201 (0.49s–1.14s) | Balanço: 5 assentos, 5 vendas (/sales), 5 bônus (Fidelity)
+- Com FT: 5/5 HTTP 201 (0.35s–1.12s) | Balanço: 5 assentos, 5 vendas (/sales), 5 bônus (Fidelity)
+
+2. FALHA DE TEMPO — GET /flight (AirlinesHub, FAULT_FLIGHT_P=1, TTL=3s)
+- Sem FT: 5/5 HTTP 201, porém latência degradada até 3.92s sem timeout (bloqueio na janela de atraso)
+- Com FT: 5/5 HTTP 503 (0.81s–0.90s nas 3 primeiras via timeout + flight.fallback; 0.008s–0.010s nas 2 últimas via Circuit Breaker aberto) | Balanço: 0 assentos, 0 vendas, 0 bônus
+
+3. FALHA DE OMISSÃO — POST /sell (AirlinesHub, FAULT_SELL_P=1, TTL=5s)
+- Sem FT: 5/5 HTTP 500 (1.18s–5.34s) | DIVERGÊNCIA: 5 assentos consumidos (20 -> 15), 0 vendas em /sales
+- Com FT: 4/5 HTTP 201 (1.53s–1.80s, recuperadas via sell.omission_recovered) + 1/5 HTTP 503 (0.028s, airlineshub-sell-circuit-open) | CONSISTENTE: 4 assentos (20 -> 16), 4 vendas, 4 bônus
+
+4. FALHA DE RESPOSTA — GET /convert (Exchange, FAULT_CONVERT_P=1, TTL=0s)
+- Sem FT: 5/5 HTTP 201 aceitando taxas corrompidas: valueBRL=0.0 (rate=0.0) e valueBRL=2.587.837.050 (rate=5511900.0) | DIVERGÊNCIA: 5 vendas com taxa fora da faixa [5.00, 6.00]
+- Com FT: 5/5 HTTP 503 (0.25s na 1ª; 0.015s–0.025s nas seguintes via validação + exchange.fallback + Circuit Breaker) | CONSISTENTE: 0 vendas inválidas registradas
+
+5. FALHA DE CRASH — POST /bonus (Fidelity, FAULT_BONUS_P=1, TTL=10s)
+- Sem FT: 5/5 HTTP 500 (0.37s–0.89s) | DIVERGÊNCIA: 5 assentos consumidos (20 -> 15), 0 vendas em /sales
+- Com FT: 5/5 HTTP 201 (0.60s–1.17s) via fila assíncrona (fidelity.queued) | CONSISTENTE: 5 assentos (20 -> 15), 5 vendas em /sales, bônus enfileirados para crédito posterior
