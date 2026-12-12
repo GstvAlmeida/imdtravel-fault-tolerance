@@ -1,0 +1,46 @@
+﻿{
+  "healthy": true,
+  "circuitBreakers": {
+    "flight": {
+      "failureRate": 100.0,
+      "state": "OPEN",
+      "failedCalls": 2,
+      "bufferedCalls": 2
+    },
+    "exchange": {
+      "failureRate": 40.0,
+      "state": "CLOSED",
+      "failedCalls": 2,
+      "bufferedCalls": 5
+    },
+    "sell": {
+      "failureRate": 50.0,
+      "state": "OPEN",
+      "failedCalls": 1,
+      "bufferedCalls": 2
+    },
+    "fidelity": {
+      "failureRate": 100.0,
+      "state": "OPEN",
+      "failedCalls": 2,
+      "bufferedCalls": 2
+    }
+  },
+  "flightCache": {
+    "entries": 14,
+    "maxAgeSec": 300,
+    "oldestEntryAgeSec": 10
+  },
+  "exchangeCache": {
+    "hasEntry": true,
+    "maxAgeSec": 120,
+    "ageSec": 0,
+    "cachedRate": 5.5163,
+    "cachedAsOf": "2026-12-12T14:04:13.949562494Z"
+  },
+  "bonusOutbox": {
+    "pendingCount": 6,
+    "totalQueued": 7,
+    "totalRecovered": 1
+  }
+}
