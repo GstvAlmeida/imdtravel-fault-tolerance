@@ -1,56 +1,57 @@
 ﻿=== EVIDENCIAS DOS MECANISMOS EM ACAO (FAULT-TOLERANT) ===
 
 --- 1. Falha de Tempo (Timeout GET /flight + FlightCache / CircuitBreaker) ---
-{"ts":"2026-12-12T14:04:15.173053938Z","svc":"imd-travel","cid":"ft-16","event":"flight.fallback","ms":0,"reason":"ResourceAccessException","day":"2026-12-06","flight":"IMD100"}
-{"ts":"2026-12-12T14:04:15.242507816Z","svc":"imd-travel","cid":"ft-14","event":"flight.fallback","ms":0,"reason":"ResourceAccessException","day":"2026-12-05","flight":"IMD200"}
-{"ts":"2026-12-12T14:04:15.274006503Z","svc":"imd-travel","cid":"ft-17","event":"flight.fallback","ms":0,"reason":"ResourceAccessException","day":"2026-12-06","flight":"IMD200"}
-{"ts":"2026-12-12T14:04:15.284161883Z","svc":"imd-travel","cid":"ft-20","event":"flight.fallback","ms":0,"reason":"circuit_open","day":"2026-12-07","flight":"IMD200"}
-{"ts":"2026-12-12T14:04:15.354608858Z","svc":"imd-travel","cid":"ft-18","event":"flight.fallback","ms":0,"reason":"circuit_open","day":"2026-12-06","flight":"IMD300"}
-{"ts":"2026-12-12T14:04:15.382432932Z","svc":"imd-travel","cid":"ft-15","event":"flight.fallback","ms":0,"reason":"ResourceAccessException","day":"2026-12-05","flight":"IMD300"}
-{"ts":"2026-12-12T14:04:15.386663980Z","svc":"imd-travel","cid":"ft-21","event":"flight.fallback","ms":0,"reason":"circuit_open","day":"2026-12-07","flight":"IMD300"}
-{"ts":"2026-12-12T14:04:15.399593624Z","svc":"imd-travel","cid":"ft-24","event":"flight.fallback","ms":0,"reason":"circuit_open","day":"2026-12-01","flight":"IMD300"}
+{"ts":"2026-12-13T16:55:55.104667460Z","svc":"imd-travel","cid":"ft-5","event":"flight.fallback","ms":0,"flight":"IMD200","reason":"ResourceAccessException","day":"2026-12-02"}
+{"ts":"2026-12-13T16:55:55.151067390Z","svc":"imd-travel","cid":"ft-9","event":"flight.fallback","ms":0,"flight":"IMD300","reason":"ResourceAccessException","day":"2026-12-03"}
+{"ts":"2026-12-13T16:55:55.182805650Z","svc":"imd-travel","cid":"ft-6","event":"flight.fallback","ms":0,"flight":"IMD300","reason":"ResourceAccessException","day":"2026-12-02"}
+{"ts":"2026-12-13T16:55:55.193236611Z","svc":"imd-travel","cid":"ft-12","event":"flight.fallback","ms":0,"flight":"IMD300","reason":"circuit_open","day":"2026-12-04"}
+{"ts":"2026-12-13T16:55:55.261715924Z","svc":"imd-travel","cid":"ft-7","event":"flight.fallback","ms":0,"flight":"IMD100","reason":"ResourceAccessException","day":"2026-12-03"}
+{"ts":"2026-12-13T16:55:55.288852378Z","svc":"imd-travel","cid":"ft-10","event":"flight.fallback","ms":0,"flight":"IMD100","reason":"circuit_open","day":"2026-12-04"}
+{"ts":"2026-12-13T16:55:55.288850258Z","svc":"imd-travel","cid":"ft-13","event":"flight.fallback","ms":0,"flight":"IMD100","reason":"circuit_open","day":"2026-12-05"}
+{"ts":"2026-12-13T16:55:55.299819714Z","svc":"imd-travel","cid":"ft-16","event":"flight.fallback","ms":0,"flight":"IMD100","reason":"circuit_open","day":"2026-12-06"}
 
 --- 2. Falha de Omissao (POST /sell + ID Deterministico + Reconciliacao) ---
-{"ts":"2026-12-12T14:04:14.054169137Z","svc":"imd-travel","cid":"ft-3","event":"sell.omission_recovered","ms":1961,"cause":"IOException","flight":"IMD300","syntheticTransactionId":"6e2aad21-c982-3ef0-ba50-18bd2eb0eee9","day":"2026-12-01"}
-{"ts":"2026-12-12T14:04:14.054169117Z","svc":"imd-travel","cid":"ft-6","event":"sell.omission_recovered","ms":1005,"cause":"IOException","flight":"IMD300","syntheticTransactionId":"b342db3f-142b-3332-ade6-aca16d7f1f6c","day":"2026-12-02"}
-{"ts":"2026-12-12T14:04:14.054169230Z","svc":"imd-travel","cid":"ft-5","event":"sell.omission_recovered","ms":1259,"cause":"IOException","flight":"IMD200","syntheticTransactionId":"72adbc37-be6e-36db-bffe-4a5453bde951","day":"2026-12-02"}
-{"ts":"2026-12-12T14:04:14.056402527Z","svc":"imd-travel","cid":"ft-1","event":"sell.omission_recovered","ms":2019,"cause":"IOException","flight":"IMD100","syntheticTransactionId":"4091d6f3-422d-3655-932e-2a7cbe225e51","day":"2026-12-01"}
-{"ts":"2026-12-12T14:04:18.119487033Z","svc":"imd-travel","cid":"ft-45","event":"sell.omission_recovered","ms":1828,"cause":"IOException","flight":"IMD300","syntheticTransactionId":"493469eb-4638-3abb-9c81-a95655284aac","day":"2026-12-01"}
-{"ts":"2026-12-12T14:04:18.119745002Z","svc":"imd-travel","cid":"ft-44","event":"sell.omission_recovered","ms":2005,"cause":"IOException","flight":"IMD200","syntheticTransactionId":"36003b88-6a8e-3977-ad11-fccd050895dc","day":"2026-12-01"}
-{"ts":"2026-12-12T14:04:22.375297825Z","svc":"imd-travel","cid":"ft-95","event":"sell.omission_recovered","ms":2004,"cause":"IOException","flight":"IMD200","syntheticTransactionId":"687181af-2bdb-393b-8a96-9a22ef35a0a4","day":"2026-12-04"}
+{"ts":"2026-12-13T16:55:54.097672774Z","svc":"imd-travel","cid":"ft-3","event":"sell.omission_recovered","ms":1918,"syntheticTransactionId":"6e2aad21-c982-3ef0-ba50-18bd2eb0eee9","day":"2026-12-01","cause":"IOException","flight":"IMD300"}
+{"ts":"2026-12-13T16:55:54.097672780Z","svc":"imd-travel","cid":"ft-2","event":"sell.omission_recovered","ms":2001,"syntheticTransactionId":"cd4bbf7e-90fb-3eaf-b36e-186c42b5405c","day":"2026-12-01","cause":"IOException","flight":"IMD200"}
+{"ts":"2026-12-13T16:55:54.097651550Z","svc":"imd-travel","cid":"ft-1","event":"sell.omission_recovered","ms":2016,"syntheticTransactionId":"4091d6f3-422d-3655-932e-2a7cbe225e51","day":"2026-12-01","cause":"IOException","flight":"IMD100"}
+{"ts":"2026-12-13T16:55:54.101483027Z","svc":"imd-travel","cid":"ft-4","event":"sell.omission_recovered","ms":2016,"syntheticTransactionId":"96ae63e1-0f12-3d28-b2b8-c1157a7cada9","day":"2026-12-02","cause":"IOException","flight":"IMD100"}
+{"ts":"2026-12-13T16:56:02.257867255Z","svc":"imd-travel","cid":"ft-85","event":"sell.omission_recovered","ms":1880,"syntheticTransactionId":"69686dfa-694d-3990-ba4f-cb958a63b39c","day":"2026-12-01","cause":"IOException","flight":"IMD100"}
+{"ts":"2026-12-13T16:56:02.257838781Z","svc":"imd-travel","cid":"ft-82","event":"sell.omission_recovered","ms":2005,"syntheticTransactionId":"ca840e9f-fec8-3d13-958d-052a5993e21f","day":"2026-12-07","cause":"IOException","flight":"IMD100"}
+{"ts":"2026-12-13T16:56:02.258100248Z","svc":"imd-travel","cid":"ft-86","event":"sell.omission_recovered","ms":1722,"syntheticTransactionId":"b73f4b35-8350-3db9-a364-5768964fd2c3","day":"2026-12-01","cause":"IOException","flight":"IMD200"}
+{"ts":"2026-12-13T16:56:02.594495537Z","svc":"imd-travel","cid":"ft-87","event":"sell.omission_recovered","ms":831,"syntheticTransactionId":"40e301bd-2e4c-3efe-b0fa-35d225ee66be","day":"2026-12-01","cause":"IOException","flight":"IMD300"}
 
 --- 3. Falha de Resposta (Validacao GET /convert + ExchangeCache / CircuitBreaker) ---
-{"ts":"2026-12-12T14:04:14.205777240Z","svc":"imd-travel","cid":"ft-9","event":"exchange.fallback","ms":0,"reason":"rate-out-of-bounds:-5.5163"}
-{"ts":"2026-12-12T14:04:14.267383982Z","svc":"imd-travel","cid":"ft-10","event":"exchange.fallback","ms":0,"reason":"rate-out-of-bounds:-5.5163"}
-{"ts":"2026-12-12T14:04:15.546796962Z","svc":"imd-travel","cid":"ft-28","event":"exchange.fallback","ms":0,"reason":"rate-out-of-bounds:-5.5163"}
-{"ts":"2026-12-12T14:04:15.689015352Z","svc":"imd-travel","cid":"ft-32","event":"exchange.fallback","ms":0,"reason":"rate-out-of-bounds:5516.3"}
-{"ts":"2026-12-12T14:04:16.339563845Z","svc":"imd-travel","cid":"ft-43","event":"exchange.fallback","ms":0,"reason":"non-numeric-rate:abc"}
-{"ts":"2026-12-12T14:04:18.652275035Z","svc":"imd-travel","cid":"ft-75","event":"exchange.fallback","ms":0,"reason":"rate-out-of-bounds:-5.5163"}
-{"ts":"2026-12-12T14:04:19.400777390Z","svc":"imd-travel","cid":"ft-88","event":"exchange.fallback","ms":0,"reason":"non-numeric-rate:5,50"}
-{"ts":"2026-12-12T14:04:19.567039478Z","svc":"imd-travel","cid":"system","event":"circuit_breaker.transition","ms":0,"breaker":"exchange","to":"OPEN","from":"CLOSED"}
+{"ts":"2026-12-13T16:55:54.247113937Z","svc":"imd-travel","cid":"ft-8","event":"exchange.fallback","ms":0,"reason":"rate-out-of-bounds:-5.5"}
+{"ts":"2026-12-13T16:55:55.597741091Z","svc":"imd-travel","cid":"ft-24","event":"exchange.fallback","ms":0,"reason":"rate-out-of-bounds:-5.503"}
+{"ts":"2026-12-13T16:55:55.816529595Z","svc":"imd-travel","cid":"system","event":"circuit_breaker.transition","ms":0,"from":"CLOSED","breaker":"exchange","to":"OPEN"}
+{"ts":"2026-12-13T16:55:55.816707884Z","svc":"imd-travel","cid":"ft-23","event":"exchange.fallback","ms":0,"reason":"rate-out-of-bounds:0.0"}
+{"ts":"2026-12-13T16:55:55.841576357Z","svc":"imd-travel","cid":"ft-29","event":"exchange.fallback","ms":0,"reason":"circuit_open"}
+{"ts":"2026-12-13T16:55:56.288235213Z","svc":"imd-travel","cid":"ft-44","event":"exchange.fallback","ms":0,"reason":"circuit_open"}
+{"ts":"2026-12-13T16:55:56.463332882Z","svc":"imd-travel","cid":"ft-45","event":"exchange.fallback","ms":0,"reason":"circuit_open"}
+{"ts":"2026-12-13T16:55:56.495675171Z","svc":"imd-travel","cid":"ft-43","event":"exchange.fallback","ms":0,"reason":"circuit_open"}
 
 --- 4. Falha de Crash (POST /bonus + BonusOutbox + Reconciliacao Assincrona) ---
-{"ts":"2026-12-12T14:04:14.068113717Z","svc":"imd-travel","cid":"ft-5","event":"fidelity.queued","ms":0,"user":"p3-ft-1797084235","transactionId":"72adbc37-be6e-36db-bffe-4a5453bde951","bonus":432,"reason":"ResourceAccessException"}
-{"ts":"2026-12-12T14:04:14.068405097Z","svc":"imd-travel","cid":"ft-3","event":"fidelity.queued","ms":0,"user":"p3-ft-1797084235","transactionId":"6e2aad21-c982-3ef0-ba50-18bd2eb0eee9","bonus":510,"reason":"ResourceAccessException"}
-{"ts":"2026-12-12T14:04:14.068694926Z","svc":"imd-travel","cid":"ft-1","event":"fidelity.queued","ms":0,"user":"p3-ft-1797084235","transactionId":"4091d6f3-422d-3655-932e-2a7cbe225e51","bonus":350,"reason":"ResourceAccessException"}
-{"ts":"2026-12-12T14:04:18.120020287Z","svc":"imd-travel","cid":"ft-45","event":"fidelity.queued","ms":0,"user":"p3-ft-1797084235","transactionId":"493469eb-4638-3abb-9c81-a95655284aac","bonus":510,"reason":"circuit_open"}
-{"ts":"2026-12-12T14:04:18.120133681Z","svc":"imd-travel","cid":"ft-44","event":"fidelity.queued","ms":0,"user":"p3-ft-1797084235","transactionId":"36003b88-6a8e-3977-ad11-fccd050895dc","bonus":420,"reason":"circuit_open"}
-{"ts":"2026-12-12T14:04:20.376509503Z","svc":"imd-travel","cid":"ft-5","event":"fidelity.recovered","ms":0,"transactionId":"72adbc37-be6e-36db-bffe-4a5453bde951","bonus":432,"user":"p3-ft-1797084235"}
-{"ts":"2026-12-12T14:04:20.783222719Z","svc":"imd-travel","cid":"ft-96","event":"fidelity.queued","ms":0,"user":"p3-ft-1797084235","transactionId":"283ecba2-1c98-414a-abd2-0b8525ce87d7","bonus":547,"reason":"circuit_open"}
-{"ts":"2026-12-12T14:04:22.375722001Z","svc":"imd-travel","cid":"ft-95","event":"fidelity.queued","ms":0,"user":"p3-ft-1797084235","transactionId":"687181af-2bdb-393b-8a96-9a22ef35a0a4","bonus":457,"reason":"circuit_open"}
-{"ts":"2026-12-12T14:04:23.927108051Z","svc":"imd-travel","cid":"ft-3","event":"fidelity.recovered","ms":0,"transactionId":"6e2aad21-c982-3ef0-ba50-18bd2eb0eee9","bonus":510,"user":"p3-ft-1797084235"}
-{"ts":"2026-12-12T14:04:24.440288723Z","svc":"imd-travel","cid":"ft-1","event":"fidelity.recovered","ms":0,"transactionId":"4091d6f3-422d-3655-932e-2a7cbe225e51","bonus":350,"user":"p3-ft-1797084235"}
+{"ts":"2026-12-13T16:55:59.232099285Z","svc":"imd-travel","cid":"ft-64","event":"fidelity.queued","ms":0,"reason":"ResourceAccessException","user":"p3-ft-1797180933","transactionId":"35026994-2798-4072-bc99-79ad622f4bb9","bonus":350}
+{"ts":"2026-12-13T16:55:59.464839173Z","svc":"imd-travel","cid":"ft-65","event":"fidelity.queued","ms":0,"reason":"ResourceAccessException","user":"p3-ft-1797180933","transactionId":"9d5fe6ba-019b-416a-b223-d3dcf0d5ef58","bonus":420}
+{"ts":"2026-12-13T16:55:59.506407511Z","svc":"imd-travel","cid":"ft-67","event":"fidelity.queued","ms":0,"reason":"circuit_open","user":"p3-ft-1797180933","transactionId":"2fd09492-ed15-4c7c-a412-e52eb46fe0dc","bonus":362}
+{"ts":"2026-12-13T16:55:59.984124878Z","svc":"imd-travel","cid":"ft-66","event":"fidelity.queued","ms":0,"reason":"circuit_open","user":"p3-ft-1797180933","transactionId":"9231de75-6eea-408c-bc37-65ededc480b8","bonus":510}
+{"ts":"2026-12-13T16:56:00.276110925Z","svc":"imd-travel","cid":"ft-71","event":"fidelity.queued","ms":0,"reason":"circuit_open","user":"p3-ft-1797180933","transactionId":"c7157b18-6087-44e8-a91b-8cbdc3e2e5e9","bonus":445}
+{"ts":"2026-12-13T16:56:00.703867624Z","svc":"imd-travel","cid":"ft-80","event":"fidelity.queued","ms":0,"reason":"circuit_open","user":"p3-ft-1797180933","transactionId":"c0485ad9-dbf4-4293-bc52-1f3addf8cac4","bonus":481}
+{"ts":"2026-12-13T16:56:02.258524895Z","svc":"imd-travel","cid":"ft-85","event":"fidelity.queued","ms":0,"reason":"circuit_open","user":"p3-ft-1797180933","transactionId":"69686dfa-694d-3990-ba4f-cb958a63b39c","bonus":350}
+{"ts":"2026-12-13T16:56:02.258648123Z","svc":"imd-travel","cid":"ft-86","event":"fidelity.queued","ms":0,"reason":"circuit_open","user":"p3-ft-1797180933","transactionId":"b73f4b35-8350-3db9-a364-5768964fd2c3","bonus":420}
+{"ts":"2026-12-13T16:56:02.258841336Z","svc":"imd-travel","cid":"ft-82","event":"fidelity.queued","ms":0,"reason":"circuit_open","user":"p3-ft-1797180933","transactionId":"ca840e9f-fec8-3d13-958d-052a5993e21f","bonus":424}
+{"ts":"2026-12-13T16:56:02.595058867Z","svc":"imd-travel","cid":"ft-87","event":"fidelity.queued","ms":0,"reason":"circuit_open","user":"p3-ft-1797180933","transactionId":"40e301bd-2e4c-3efe-b0fa-35d225ee66be","bonus":510}
 
 --- 5. Transicoes de Estado dos Circuit Breakers ---
-{"ts":"2026-12-12T14:04:14.056016393Z","svc":"imd-travel","cid":"system","event":"circuit_breaker.transition","ms":0,"breaker":"sell","to":"OPEN","from":"CLOSED"}
-{"ts":"2026-12-12T14:04:14.066198608Z","svc":"imd-travel","cid":"system","event":"circuit_breaker.transition","ms":0,"breaker":"fidelity","to":"OPEN","from":"CLOSED"}
-{"ts":"2026-12-12T14:04:15.273737372Z","svc":"imd-travel","cid":"system","event":"circuit_breaker.transition","ms":0,"breaker":"flight","to":"OPEN","from":"CLOSED"}
-{"ts":"2026-12-12T14:04:16.056676229Z","svc":"imd-travel","cid":"system","event":"circuit_breaker.transition","ms":0,"breaker":"sell","to":"HALF_OPEN","from":"OPEN"}
-{"ts":"2026-12-12T14:04:16.066459019Z","svc":"imd-travel","cid":"system","event":"circuit_breaker.transition","ms":0,"breaker":"fidelity","to":"HALF_OPEN","from":"OPEN"}
-{"ts":"2026-12-12T14:04:16.813435859Z","svc":"imd-travel","cid":"system","event":"circuit_breaker.transition","ms":0,"breaker":"fidelity","to":"OPEN","from":"HALF_OPEN"}
-{"ts":"2026-12-12T14:04:17.274031470Z","svc":"imd-travel","cid":"system","event":"circuit_breaker.transition","ms":0,"breaker":"flight","to":"HALF_OPEN","from":"OPEN"}
-{"ts":"2026-12-12T14:04:17.322535571Z","svc":"imd-travel","cid":"system","event":"circuit_breaker.transition","ms":0,"breaker":"fidelity","to":"HALF_OPEN","from":"OPEN"}
-{"ts":"2026-12-12T14:04:17.834520324Z","svc":"imd-travel","cid":"system","event":"circuit_breaker.transition","ms":0,"breaker":"fidelity","to":"OPEN","from":"HALF_OPEN"}
-{"ts":"2026-12-12T14:04:18.119472454Z","svc":"imd-travel","cid":"system","event":"circuit_breaker.transition","ms":0,"breaker":"sell","to":"OPEN","from":"HALF_OPEN"}
-{"ts":"2026-12-12T14:04:18.135646614Z","svc":"imd-travel","cid":"system","event":"circuit_breaker.transition","ms":0,"breaker":"flight","to":"OPEN","from":"HALF_OPEN"}
-{"ts":"2026-12-12T14:04:19.567039478Z","svc":"imd-travel","cid":"system","event":"circuit_breaker.transition","ms":0,"breaker":"exchange","to":"OPEN","from":"CLOSED"}
+{"ts":"2026-12-13T16:55:54.100744414Z","svc":"imd-travel","cid":"system","event":"circuit_breaker.transition","ms":0,"from":"CLOSED","breaker":"sell","to":"OPEN"}
+{"ts":"2026-12-13T16:55:55.182488998Z","svc":"imd-travel","cid":"system","event":"circuit_breaker.transition","ms":0,"from":"CLOSED","breaker":"flight","to":"OPEN"}
+{"ts":"2026-12-13T16:55:55.816529595Z","svc":"imd-travel","cid":"system","event":"circuit_breaker.transition","ms":0,"from":"CLOSED","breaker":"exchange","to":"OPEN"}
+{"ts":"2026-12-13T16:55:56.101525346Z","svc":"imd-travel","cid":"system","event":"circuit_breaker.transition","ms":0,"from":"OPEN","breaker":"sell","to":"HALF_OPEN"}
+{"ts":"2026-12-13T16:55:56.905047542Z","svc":"imd-travel","cid":"system","event":"circuit_breaker.transition","ms":0,"from":"HALF_OPEN","breaker":"sell","to":"CLOSED"}
+{"ts":"2026-12-13T16:55:57.182711378Z","svc":"imd-travel","cid":"system","event":"circuit_breaker.transition","ms":0,"from":"OPEN","breaker":"flight","to":"HALF_OPEN"}
+{"ts":"2026-12-13T16:55:57.418358961Z","svc":"imd-travel","cid":"system","event":"circuit_breaker.transition","ms":0,"from":"HALF_OPEN","breaker":"flight","to":"CLOSED"}
+{"ts":"2026-12-13T16:55:57.816794499Z","svc":"imd-travel","cid":"system","event":"circuit_breaker.transition","ms":0,"from":"OPEN","breaker":"exchange","to":"HALF_OPEN"}
+{"ts":"2026-12-13T16:55:58.538650632Z","svc":"imd-travel","cid":"system","event":"circuit_breaker.transition","ms":0,"from":"CLOSED","breaker":"flight","to":"OPEN"}
+{"ts":"2026-12-13T16:55:58.650391Z","svc":"imd-travel","cid":"system","event":"circuit_breaker.transition","ms":0,"from":"HALF_OPEN","breaker":"exchange","to":"OPEN"}
+{"ts":"2026-12-13T16:55:59.464195850Z","svc":"imd-travel","cid":"system","event":"circuit_breaker.transition","ms":0,"from":"CLOSED","breaker":"fidelity","to":"OPEN"}
+{"ts":"2026-12-13T16:56:00.538858848Z","svc":"imd-travel","cid":"system","event":"circuit_breaker.transition","ms":0,"from":"OPEN","breaker":"flight","to":"HALF_OPEN"}
