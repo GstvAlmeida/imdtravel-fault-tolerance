@@ -15,7 +15,13 @@ $ErrorActionPreference = "Continue"
 $OutDir = "evidencias"
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 
+New-Item -ItemType Directory -Force -Path "$env:TEMP\p3-evidencias" | Out-Null
+Copy-Item -Force "$OutDir\*" "$env:TEMP\p3-evidencias\" -ErrorAction SilentlyContinue
+Remove-Item -Force "$OutDir\*" -ErrorAction SilentlyContinue
 git checkout -q main
+New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
+Copy-Item -Force "$env:TEMP\p3-evidencias\*" "$OutDir\" -ErrorAction SilentlyContinue
+Remove-Item -Recurse -Force "$env:TEMP\p3-evidencias" -ErrorAction SilentlyContinue
 Copy-Item .\docker-compose.yml .\docker-compose.parte3.yml -Force
 
 $Voos = @("IMD100", "IMD200", "IMD300")
@@ -50,6 +56,7 @@ function Executar-Experimento {
     Write-Host "==================================================================" -ForegroundColor Cyan
 
     git checkout -q $Tag
+    New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
     Set-Falhas -Ativar $true
     docker compose -f docker-compose.parte3.yml down -v --remove-orphans 2>$null | Out-Null
     docker compose -f docker-compose.parte3.yml up -d --build --wait 2>$null | Out-Null
@@ -274,7 +281,13 @@ $tabelaMd = @(
 )
 $tabelaMd | Tee-Object -FilePath "$OutDir\tabela-comparacao.md"
 
+New-Item -ItemType Directory -Force -Path "$env:TEMP\p3-evidencias" | Out-Null
+Copy-Item -Force "$OutDir\*" "$env:TEMP\p3-evidencias\" -ErrorAction SilentlyContinue
+Remove-Item -Force "$OutDir\*" -ErrorAction SilentlyContinue
 git checkout -q main
+New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
+Copy-Item -Force "$env:TEMP\p3-evidencias\*" "$OutDir\" -ErrorAction SilentlyContinue
+Remove-Item -Recurse -Force "$env:TEMP\p3-evidencias" -ErrorAction SilentlyContinue
 Set-Falhas -Ativar $false
 docker compose -f docker-compose.parte3.yml down -v 2>$null | Out-Null
 Remove-Item .\docker-compose.parte3.yml -ErrorAction SilentlyContinue
